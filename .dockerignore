@@ -1,0 +1,5 @@
+build/
+out/
+.git/
+**/__pycache__/
+*.drawio

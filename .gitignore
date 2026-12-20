@@ -1,0 +1,9 @@
+.venv/
+build/
+*.key
+*.crt
+*.csr
+*.srl
+.env
+var_ed25519*
+var_ecdsa*

@@ -1,0 +1,107 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read            # минимальные права по умолчанию
+
+jobs:
+  build-test:
+    name: build (${{ matrix.compiler }}, ${{ matrix.build_type }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        build_type: [Debug, Release]
+        compiler: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Зависимости
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends cmake ninja-build clang cppcheck
+      - name: Статический анализ (Вариант 7)
+        if: matrix.compiler == 'gcc' && matrix.build_type == 'Release'
+        run: cppcheck --enable=warning,performance,portability --suppress=missingIncludeSystem --error-exitcode=1 core/src apps/quant-cli apps/mc-var
+      - name: Конфигурация
+        run: |
+          if [ "${{ matrix.compiler }}" = "clang" ]; then export CXX=clang++; else export CXX=g++; fi
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+      - name: Сборка
+        run: cmake --build build
+      - name: Тесты
+        run: ctest --test-dir build --output-on-failure
+      - name: Артефакт (только gcc Release)
+        if: matrix.compiler == 'gcc' && matrix.build_type == 'Release'
+        uses: actions/upload-artifact@v7
+        with:
+          name: quant-cli
+          path: build/apps/quant-cli/quant-cli
+
+  model-gate:
+    name: model quality gate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Модель должна быть не хуже базового уровня более чем на 5 %
+        working-directory: services/risk-model
+        run: python3 eval_model.py --seed 1259 --min-improvement 0.05
+
+  image:
+    name: image (build, smoke test, push)
+    needs: [build-test, model-gate]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write      # публикация в GitHub Container Registry
+    steps:
+      - uses: actions/checkout@v7
+      - name: Имя образа в нижнем регистре
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}/indicators-api" >> "$GITHUB_ENV"
+      - uses: docker/setup-buildx-action@v4
+      - name: Метаданные образа
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=sha
+      - name: Сборка для проверки
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: services/indicators-api/Dockerfile
+          load: true
+          tags: indicators-api:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Проверка предела размера (<= 160 МБ)
+        run: |
+          SIZE_MB=$(( ($(docker image inspect indicators-api:test --format='{{.Size}}') + 1048575) / 1048576 ))
+          echo "Размер образа: ${SIZE_MB} МБ (лимит 160 МБ)"
+          test "$SIZE_MB" -le 160
+      - name: Дымовой тест контейнера (GOLF)
+        run: |
+          docker run -d --name smoke -p 8080:8080 -e SYMBOL=GOLF -e SEED=1259 indicators-api:test
+          for _ in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/health && break; sleep 1; done
+          curl -fsS "http://127.0.0.1:8080/v1/series/GOLF?count=100" | python3 -c "import sys,json; d=json.load(sys.stdin); assert d['count']==100 and d['symbol']=='GOLF'"
+          docker rm -f smoke
+      - name: Вход в GHCR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Публикация
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: services/indicators-api/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha

@@ -1,0 +1,10 @@
+# Образ среды сборки для всех занятий курса (Ubuntu 24.04 LTS)
+FROM ubuntu:24.04
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential cmake ninja-build git curl ca-certificates openssl \
+        libssl-dev nlohmann-json3-dev libcpp-httplib-dev \
+        libgrpc++-dev libprotobuf-dev protobuf-compiler protobuf-compiler-grpc \
+        python3 netcat-openbsd iproute2 \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /src

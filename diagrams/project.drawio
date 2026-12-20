@@ -1,0 +1,582 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Architecture-Lab13-Variant7" id="Klk8Mn1kts54J8NnnSUl">
+    <mxGraphModel dx="1450" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="1940" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ======================= AWS CLOUD ======================= -->
+        <mxCell id="aws-cloud-box" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;" value="AWS Cloud" vertex="1">
+          <mxGeometry x="20" y="20" width="1110" height="1875" as="geometry" />
+        </mxCell>
+
+        <!-- Регион sa-east-1 -->
+        <mxCell id="aws-region-box" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#00A4A6;dashed=1;" value="Регион sa-east-1 (Вариант 7: GOLF)" vertex="1">
+          <mxGeometry x="40" y="50" width="1070" height="1825" as="geometry" />
+        </mxCell>
+
+        <!-- AMAZON API GATEWAY (РУБЕЖ 1: TLS 1.3 + RATE LIMIT) -->
+        <mxCell id="api-gw" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;" value="Рубеж 1: API Gateway&#xa;TLS 1.3 + Rate Limit (5/с, burst 6)" vertex="1">
+          <mxGeometry x="210" y="65" width="48" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- VPC 10.70.0.0/16 (Вариант 7) -->
+        <mxCell id="vpc-box" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#8C4FFF;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#8C4FFF;dashed=0;" value="VPC 10.70.0.0/16 (Проектная сеть, Вариант 7: GOLF)" vertex="1">
+          <mxGeometry x="60" y="135" width="1030" height="635" as="geometry" />
+        </mxCell>
+
+        <!-- Application Load Balancer (РУБЕЖ 2) -->
+        <mxCell id="alb-gw" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=right;verticalAlign=middle;align=left;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.application_load_balancer;" value="Рубеж 2: ALB (:8447 TLS / :8097 JWT)&#xa;/v1/ → indicators-api-secure (JWT + 429)&#xa;/v1/signal/ → signal-api (/health)&#xa;/risk/ → risk-model (/health)" vertex="1">
+          <mxGeometry x="290" y="150" width="48" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- Интернет-шлюз (IGW) -->
+        <mxCell id="igw" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.internet_gateway;" value="Internet Gateway" vertex="1">
+          <mxGeometry x="760" y="150" width="45" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- ======================= ЗОНА ДОСТУПНОСТИ A ======================= -->
+        <mxCell id="az-a" parent="1" style="fillColor=none;strokeColor=#147EBA;dashed=1;verticalAlign=top;align=left;fontStyle=1;fontColor=#147EBA;whiteSpace=wrap;html=1;spacingLeft=10;spacingTop=6;fontSize=12;" value="Зона доступности sa-east-1a" vertex="1">
+          <mxGeometry x="80" y="220" width="480" height="535" as="geometry" />
+        </mxCell>
+
+        <mxCell id="subnet-edge-a" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#7AA116;fillColor=#F2F6E8;verticalAlign=top;align=left;spacingLeft=30;fontColor=#248814;dashed=0;" value="Public subnet edge-a 10.70.4.0/27" vertex="1">
+          <mxGeometry x="100" y="250" width="440" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="nlb-node-a" parent="subnet-edge-a" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.network_load_balancer;" value="NLB External&#xa;(порт 9001 / 9007)" vertex="1">
+          <mxGeometry x="60" y="22" width="38" height="38" as="geometry" />
+        </mxCell>
+
+        <mxCell id="nat-gw-a" parent="subnet-edge-a" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.nat_gateway;" value="NAT-шлюз a" vertex="1">
+          <mxGeometry x="310" y="22" width="38" height="38" as="geometry" />
+        </mxCell>
+
+        <mxCell id="subnet-app-a" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#147EBA;fillColor=#EBF5FA;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=0;" value="Private subnet app-a 10.70.0.0/23" vertex="1">
+          <mxGeometry x="100" y="348" width="440" height="392" as="geometry" />
+        </mxCell>
+
+        <mxCell id="indicators-api-task" parent="subnet-app-a" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#D86613;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecs_task;" value="indicators-api-secure&#xa;:8447 TLS + JWT + 429" vertex="1">
+          <mxGeometry x="35" y="25" width="42" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="signal-api-task" parent="subnet-app-a" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#248814;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecs_task;" value="signal-api (ЛР 10)&#xa;:8080 /health (репл. 1)" vertex="1">
+          <mxGeometry x="175" y="25" width="42" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="quote-service-task" parent="subnet-app-a" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#147EBA;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecs_task;" value="quote-service (gRPC)&#xa;:50051 / GOLF" vertex="1">
+          <mxGeometry x="320" y="25" width="42" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="risk-model-task-a" parent="subnet-app-a" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sagemaker_model;" value="risk-model (ML)&#xa;:8000 (валидация входа)" vertex="1">
+          <mxGeometry x="35" y="120" width="42" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="internal-nlb" parent="subnet-app-a" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.network_load_balancer;" value="Internal NLB (gRPC)&#xa;:50051" vertex="1">
+          <mxGeometry x="175" y="120" width="40" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tick-feed-task" parent="subnet-app-a" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#D86613;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecs_task;" value="tick-feed (TCP)&#xa;:9001 / GOLF" vertex="1">
+          <mxGeometry x="320" y="120" width="42" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ecs-cluster-box" parent="subnet-app-a" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF4E5;strokeColor=#ED7100;dashed=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontColor=#D86613;fontStyle=1;fontSize=10;" value="Кластер Amazon ECS (Fargate Services)" vertex="1">
+          <mxGeometry x="30" y="215" width="380" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fargate-task" parent="ecs-cluster-box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ED7100;strokeColor=#FFFFFF;fontColor=#FFFFFF;fontStyle=1;fontSize=9;" value="indicators-api (3) | signal-api (2) | quote-service | risk-model | tick-feed" vertex="1">
+          <mxGeometry x="15" y="22" width="350" height="33" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vpc-endpoint" parent="subnet-app-a" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#147EBA;fontColor=#147EBA;fontStyle=1;fontSize=10;" value="VPC Endpoint (S3 / ECR / KMS)" vertex="1">
+          <mxGeometry x="125" y="315" width="190" height="40" as="geometry" />
+        </mxCell>
+
+
+        <!-- ======================= ЗОНА ДОСТУПНОСТИ B ======================= -->
+        <mxCell id="az-b" parent="1" style="fillColor=none;strokeColor=#147EBA;dashed=1;verticalAlign=top;align=left;fontStyle=1;fontColor=#147EBA;whiteSpace=wrap;html=1;spacingLeft=10;spacingTop=6;fontSize=12;" value="Зона доступности sa-east-1b" vertex="1">
+          <mxGeometry x="590" y="220" width="480" height="535" as="geometry" />
+        </mxCell>
+
+        <mxCell id="subnet-edge-b" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#7AA116;fillColor=#F2F6E8;verticalAlign=top;align=left;spacingLeft=30;fontColor=#248814;dashed=0;" value="Public subnet edge-b 10.70.4.32/27" vertex="1">
+          <mxGeometry x="610" y="250" width="440" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="nlb-node-b" parent="subnet-edge-b" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.network_load_balancer;" value="NLB Node B&#xa;(порт 9001 / 9007)" vertex="1">
+          <mxGeometry x="60" y="22" width="38" height="38" as="geometry" />
+        </mxCell>
+
+        <mxCell id="nat-gw-b" parent="subnet-edge-b" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.nat_gateway;" value="NAT-шлюз b" vertex="1">
+          <mxGeometry x="310" y="22" width="38" height="38" as="geometry" />
+        </mxCell>
+
+        <mxCell id="subnet-app-b" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#147EBA;fillColor=#EBF5FA;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=0;" value="Private subnet app-b 10.70.2.0/23" vertex="1">
+          <mxGeometry x="610" y="348" width="440" height="392" as="geometry" />
+        </mxCell>
+
+        <mxCell id="indicators-api-replica-b" parent="subnet-app-b" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#D86613;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecs_task;" value="indicators-api (копия b)&#xa;:8447 TLS + JWT" vertex="1">
+          <mxGeometry x="35" y="25" width="42" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="signal-api-replica-b" parent="subnet-app-b" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#248814;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecs_task;" value="signal-api (копия b)&#xa;:8080 /health (репл. 2)" vertex="1">
+          <mxGeometry x="175" y="25" width="42" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="quote-service-replica" parent="subnet-app-b" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#147EBA;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecs_task;" value="quote-service (копия b)&#xa;:50051 / GOLF" vertex="1">
+          <mxGeometry x="320" y="25" width="42" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="risk-model-task" parent="subnet-app-b" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sagemaker_model;" value="risk-model (копия b)&#xa;:8000 /health" vertex="1">
+          <mxGeometry x="45" y="120" width="42" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="proto-contract-box" parent="subnet-app-b" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#00A4A6;dashed=1;fontColor=#232F3E;fontStyle=0;fontSize=10;align=left;spacingLeft=10;" value="&lt;b&gt;Контракты и защита Варианта 7:&lt;/b&gt;&lt;br&gt;• HTTPS :8447 (TLS 1.3, P-384) | JWT HS256 (analyst-07, 420с)&#xa;&lt;br&gt;• Лимит: 5 запр./с, всплеск 6 (код 429) | Секреты вне образа&#xa;&lt;br&gt;• gRPC :50051 (quote.proto) | TCP :9001 (tick-feed)" vertex="1">
+          <mxGeometry x="30" y="215" width="380" height="95" as="geometry" />
+        </mxCell>
+
+
+        <!-- ======================= СЕРВИСЫ ОБЛАКА И РАЗОВАЯ ЗАДАЧА ======================= -->
+        <mxCell id="res-s3" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" value="Amazon S3: cloud-lab-var07&#xa;AES-256-GCM (конверты, AAD=GOLF)" vertex="1">
+          <mxGeometry x="75" y="790" width="46" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="reporter-task" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecs_task;" value="ECS RunTask: reporter&#xa;(конвертное шифрование)" vertex="1">
+          <mxGeometry x="210" y="790" width="46" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="res-cf" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudfront;" value="CloudFront (CDN)" vertex="1">
+          <mxGeometry x="330" y="790" width="46" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="res-ecr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ED7100;strokeColor=#FFFFFF;fontColor=#FFFFFF;fontStyle=1;fontSize=10;" value="Amazon ECR / GHCR (реестр образов, тег sha)&#xa;indicators-api-secure | signal-api | quote-service | risk-model | mc-var" vertex="1">
+          <mxGeometry x="415" y="786" width="265" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="res-cw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7157B;strokeColor=#FFFFFF;fontColor=#FFFFFF;fontStyle=1;fontSize=10;" value="CloudWatch Logs / Metrics&#xa;200/401/429, VaR, авто-откат" vertex="1">
+          <mxGeometry x="700" y="786" width="190" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="res-workstation" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#232F3E;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=10;" value="Рабочее место разработчика" vertex="1">
+          <mxGeometry x="910" y="786" width="180" height="56" as="geometry" />
+        </mxCell>
+
+
+        <!-- ======================= ПОТОКИ, ОЧЕРЕДИ И ТЕМЫ (ЛР 10) ======================= -->
+        <mxCell id="streaming-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF7FF;strokeColor=#8C4FFF;dashed=0;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#5A30B5;fontStyle=1;fontSize=12;container=0;" value="Потоковая обработка, темы и очереди (ЛР 10 — Вариант 7: GOLF)" vertex="1">
+          <mxGeometry x="60" y="885" width="1030" height="205" as="geometry" />
+        </mxCell>
+
+        <mxCell id="kinesis-stream" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.kinesis_data_streams;" value="Kinesis Data Streams&#xa;поток ticks (10 шардов)&#xa;ключ: symbol" vertex="1">
+          <mxGeometry x="105" y="945" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lambda-proc" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda_function;" value="Lambda / Consumer&#xa;Batch=100, PF=10&#xa;окно=60с (tumbling)" vertex="1">
+          <mxGeometry x="315" y="945" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dynamodb-stats" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#3B48CC;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;" value="DynamoDB&#xa;window_stats&#xa;(symbol, window_start, version)" vertex="1">
+          <mxGeometry x="515" y="945" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sns-topic" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sns;" value="Amazon SNS&#xa;report-events /&#xa;price-alerts" vertex="1">
+          <mxGeometry x="710" y="945" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sqs-alerts" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;" value="SQS: risk-alerts&#xa;(фильтр + DLQ)" vertex="1">
+          <mxGeometry x="920" y="905" width="44" height="44" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sqs-audit" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;" value="SQS: audit-log /&#xa;report-queue" vertex="1">
+          <mxGeometry x="920" y="995" width="44" height="44" as="geometry" />
+        </mxCell>
+
+
+        <!-- ======================= ОЗЕРО ДАННЫХ ======================= -->
+        <mxCell id="datalake-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F6FBF9;strokeColor=#00A4A6;dashed=0;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#007A7C;fontStyle=1;fontSize=12;container=0;" value="Озеро данных и аналитика (Data Lake — Вариант 7: GOLF)" vertex="1">
+          <mxGeometry x="60" y="1115" width="1030" height="220" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lake-delivery" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF4E5;strokeColor=#ED7100;fontColor=#232F3E;fontStyle=1;fontSize=10;" value="Доставка потока&#xa;(Firehose)" vertex="1">
+          <mxGeometry x="80" y="1165" width="145" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3-raw" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" value="Зона raw (S3)&#xa;CSV (SSE-KMS)" vertex="1">
+          <mxGeometry x="295" y="1165" width="55" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="glue-etl" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.glue;" value="AWS Glue (ETL)" vertex="1">
+          <mxGeometry x="495" y="1165" width="55" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3-curated" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" value="Зона curated (S3)&#xa;Parquet (SSE-KMS)" vertex="1">
+          <mxGeometry x="695" y="1165" width="55" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="athena-query" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.athena;" value="Amazon Athena" vertex="1">
+          <mxGeometry x="930" y="1165" width="55" height="55" as="geometry" />
+        </mxCell>
+
+
+        <!-- ======================= ЛР 11: РАСПРЕДЕЛЁННЫЙ РАСЧЁТ РИСКА И СОГЛАСОВАННОСТЬ ======================= -->
+        <mxCell id="var-cluster-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF7;strokeColor=#D86613;dashed=0;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#D86613;fontStyle=1;fontSize=12;container=0;" value="Параллельный расчёт риска VaR и согласованность (ЛР 11 — Вариант 7: GOLF, 2 000 000 сценариев)" vertex="1">
+          <mxGeometry x="60" y="1355" width="1030" height="245" as="geometry" />
+        </mxCell>
+
+        <mxCell id="var-master" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#147EBA;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecs_task;" value="Главный узел (EMR / Driver)&#xa;планирование + сборка&#xa;(квантиль VaR99, ES99 — последоват.)" vertex="1">
+          <mxGeometry x="115" y="1435" width="46" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="var-worker-1" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecs_task;" value="Рабочий узел 1 (mc-var)&#xa;часть 1, seed=1259" vertex="1">
+          <mxGeometry x="330" y="1390" width="42" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="var-worker-2" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecs_task;" value="Рабочий узел 2 (mc-var)&#xa;часть 2, horizon=12" vertex="1">
+          <mxGeometry x="330" y="1495" width="42" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="var-worker-3" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecs_task;" value="Рабочий узел 3 (прерываемый / Spot)&#xa;часть 3, σ=0.012" vertex="1">
+          <mxGeometry x="505" y="1440" width="42" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="var-ddb-results" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#3B48CC;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;" value="DynamoDB: risk_results&#xa;итоги VaR99, ES99, version&#xa;(условная запись: version = :v)" vertex="1">
+          <mxGeometry x="705" y="1435" width="50" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="var-note-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF4E5;strokeColor=#D86613;dashed=1;fontColor=#232F3E;fontStyle=0;fontSize=9;align=left;spacingLeft=8;" value="&lt;b&gt;Модель расчёта и согласованности (ЛР 11):&lt;/b&gt;&lt;br&gt;• Параллельно: моделирование 2M сценариев (зерно от p).&lt;br&gt;• Последовательно: планирование, сбор, nth_element (VaR99).&lt;br&gt;• Запись итогов: ConditionExpression version = :v (без потерь).&lt;br&gt;• Размещение ключей: консистентное хеширование (5→6, 100 vnodes)." vertex="1">
+          <mxGeometry x="815" y="1405" width="255" height="125" as="geometry" />
+        </mxCell>
+
+
+        <!-- ======================= ЛР 12: КОНТУР ЗАЩИТЫ, КЛЮЧИ И АУДИТ ======================= -->
+        <mxCell id="sec-perimeter-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F6;strokeColor=#DD344C;dashed=0;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#DD344C;fontStyle=1;fontSize=12;container=0;" value="Рубежи защиты, управление ключами, секреты и аудит (ЛР 12 — Вариант 7: GOLF)" vertex="1">
+          <mxGeometry x="60" y="1620" width="1030" height="235" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sec-acm" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.certificate_manager;" value="Учебный УЦ / ACM&#xa;сертификат indicators-var07&#xa;(ECDSA P-384, срок 40 дн.)" vertex="1">
+          <mxGeometry x="105" y="1685" width="48" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sec-kms" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.key_management_service;" value="AWS KMS (Служба ключей)&#xa;главный ключ (не покидает KMS)&#xa;ключ данных AES-256" vertex="1">
+          <mxGeometry x="265" y="1685" width="48" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sec-secrets" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.secrets_manager;" value="Secrets Manager&#xa;JWT_SECRET (вне образа)&#xa;и ключи внешних служб" vertex="1">
+          <mxGeometry x="425" y="1685" width="48" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sec-iam" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.permissions;" value="Рубеж 3: AWS IAM&#xa;роль quantflow-var07-app&#xa;(наименьшие привилегии)" vertex="1">
+          <mxGeometry x="580" y="1685" width="48" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sec-audit" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudtrail;" value="Журнал обращений&#xa;(CloudTrail / API Logs)" vertex="1">
+          <mxGeometry x="720" y="1685" width="48" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sec-note-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DD344C;dashed=1;fontColor=#232F3E;fontStyle=0;fontSize=9;align=left;spacingLeft=8;" value="&lt;b&gt;Что зашифровано и рубежи защиты (ЛР 12):&lt;/b&gt;&lt;br&gt;1. &lt;b&gt;Канал:&lt;/b&gt; TLS 1.3 (AES-256-GCM, P-384, CN=indicators-var07).&lt;br&gt;2. &lt;b&gt;Доступ к API:&lt;/b&gt; JWT Bearer (HS256, 420с) + Rate Limit (5/с, всплеск 6).&lt;br&gt;3. &lt;b&gt;Хранение в S3:&lt;/b&gt; конвертное шифрование AES-256-GCM (AAD=GOLF);&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;ключ данных зашифрован главным ключом KMS; raw/curated — SSE-KMS.&lt;br&gt;4. &lt;b&gt;Права:&lt;/b&gt; политика IAM (raw:Get, reports:Put, SecureTransport=true)." vertex="1">
+          <mxGeometry x="795" y="1655" width="280" height="150" as="geometry" />
+        </mxCell>
+
+
+        <!-- ======================= ВНЕШНИЕ КЛИЕНТЫ ======================= -->
+        <mxCell id="rest-client" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF0F3;strokeColor=#8C4FFF;fontColor=#232F3E;fontStyle=1;fontSize=11;" value="Web / Мобильные клиенты&#xa;(TLS 1.3 + JWT Bearer :8447)" vertex="1">
+          <mxGeometry x="1160" y="62" width="190" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="external-grpc-client" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF0F3;strokeColor=#147EBA;fontColor=#232F3E;fontStyle=1;fontSize=11;" value="Торговые терминалы (gRPC)&#xa;StreamBatches :50051" vertex="1">
+          <mxGeometry x="1160" y="145" width="190" height="55" as="geometry" />
+        </mxCell>
+
+
+        <!-- ======================= ЛР 13: КОНВЕЙЕР СБОРКИ И ВЫПУСКА (GITHUB ACTIONS) ======================= -->
+        <mxCell id="ci-pipeline-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#232F3E;dashed=0;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontColor=#232F3E;fontStyle=1;fontSize=12;container=0;" value="Конвейер CI/CD (GitHub Actions — Вариант 7)" vertex="1">
+          <mxGeometry x="1155" y="235" width="375" height="625" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ci-dev" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF0F3;strokeColor=#232F3E;fontColor=#232F3E;fontStyle=1;fontSize=10;" value="Разработчик / Git (push main, PR)" vertex="1">
+          <mxGeometry x="1185" y="275" width="315" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ci-build-matrix" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBF5FA;strokeColor=#147EBA;fontColor=#232F3E;fontStyle=1;fontSize=10;" value="1. build-test (fail-fast: false)&#xa;Матрица: gcc/clang × Debug/Release + ctest&#xa;Шаг варианта 7: Статический анализ (cppcheck)" vertex="1">
+          <mxGeometry x="1185" y="350" width="315" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ci-model-gate" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF7FF;strokeColor=#8C4FFF;fontColor=#232F3E;fontStyle=1;fontSize=10;" value="2. model-gate (контроль качества модели)&#xa;eval_model.py --seed 1259 --min-improvement 0.05&#xa;(порог ≥ 5 % над базовым уровнем)" vertex="1">
+          <mxGeometry x="1185" y="455" width="315" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ci-smoke-build" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF4E5;strokeColor=#ED7100;fontColor=#232F3E;fontStyle=1;fontSize=10;" value="3. image (needs: build-test, model-gate)&#xa;Сборка образа (≤ 160 МБ) + Дымовой тест&#xa;(/health и /v1/series/GOLF?count=100)" vertex="1">
+          <mxGeometry x="1185" y="560" width="315" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ci-publish" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F6E8;strokeColor=#248814;fontColor=#248814;fontStyle=1;fontSize=10;" value="4. Публикация в реестр (только main)&#xa;Права: contents:read, packages:write&#xa;Неизменяемый тег: sha-&lt;commit&gt; + дайджест" vertex="1">
+          <mxGeometry x="1185" y="665" width="315" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ci-stop-note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F6;strokeColor=#DD344C;dashed=1;fontColor=#232F3E;fontStyle=0;fontSize=9;align=left;spacingLeft=8;" value="&lt;b&gt;Условия остановки и проверка (ЛР 13):&lt;/b&gt;&lt;br&gt;• Тесты / cppcheck упали → образ не собирается.&lt;br&gt;• Модель &lt; 5% → выпуск остановлен (без публикации).&lt;br&gt;• Дымовой тест или размер &gt; 160 МБ → образ не публикуется.&lt;br&gt;• После выкладки: наблюдение в CloudWatch → авто-откат." vertex="1">
+          <mxGeometry x="1185" y="760" width="315" height="82" as="geometry" />
+        </mxCell>
+
+
+        <!-- ======================= СВЯЗИ И ПОТОКИ ======================= -->
+        <mxCell id="e-rest-apigw" edge="1" parent="1" source="rest-client" target="api-gw" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#DD344C;fontColor=#DD344C;fontStyle=1;fontSize=10;labelBackgroundColor=#FFFFFF;" value="HTTPS (TLS 1.3) + Bearer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-apigw-alb" edge="1" parent="1" source="api-gw" target="alb-gw" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#8C4FFF;fontColor=#8C4FFF;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="TLS / JWT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-alb-ind-a" edge="1" parent="1" source="alb-gw" target="indicators-api-task" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#D86613;fontColor=#D86613;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="/v1/ (JWT)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-alb-sig-a" edge="1" parent="1" source="alb-gw" target="signal-api-task" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#248814;fontColor=#248814;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="/v1/signal/">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-alb-ind-b" edge="1" parent="1" source="alb-gw" target="indicators-api-replica-b" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;dashed=1;strokeColor=#D86613;fontColor=#D86613;fontStyle=0;fontSize=9;labelBackgroundColor=#FFFFFF;" value="/v1/ (AZ b)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-alb-sig-b" edge="1" parent="1" source="alb-gw" target="signal-api-replica-b" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;dashed=1;strokeColor=#248814;fontColor=#248814;fontStyle=0;fontSize=9;labelBackgroundColor=#FFFFFF;" value="/v1/signal/ (AZ b)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-alb-risk-b" edge="1" parent="1" source="alb-gw" target="risk-model-task" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;dashed=1;strokeColor=#8C4FFF;fontColor=#8C4FFF;fontStyle=0;fontSize=9;labelBackgroundColor=#FFFFFF;" value="/risk/">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-indicators-to-nlb" edge="1" parent="1" source="indicators-api-task" target="internal-nlb" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;strokeColor=#147EBA;fontColor=#147EBA;fontStyle=0;fontSize=9;labelBackgroundColor=#FFFFFF;" value="gRPC">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-nlb-to-qsrv" edge="1" parent="1" source="internal-nlb" target="quote-service-task" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;strokeColor=#147EBA;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-nlb-to-qsrv-b" edge="1" parent="1" source="internal-nlb" target="quote-service-replica" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;strokeColor=#147EBA;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-client-grpc" edge="1" parent="1" source="external-grpc-client" target="igw" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#147EBA;fontColor=#147EBA;fontStyle=1;fontSize=10;labelBackgroundColor=#FFFFFF;" value="gRPC :50051">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-ecr-pull" edge="1" parent="1" source="res-ecr" target="vpc-endpoint" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#147EBA;fontColor=#147EBA;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="pull образов">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-reporter-alb" edge="1" parent="1" source="reporter-task" target="alb-gw" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;dashed=1;strokeColor=#ED7100;fontColor=#ED7100;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="запрос отчёта">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-reporter-s3" edge="1" parent="1" source="reporter-task" target="res-s3" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#7AA116;fontColor=#248814;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="конверт .enc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-reporter-sns" edge="1" parent="1" source="reporter-task" target="sns-topic" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;dashed=1;strokeColor=#E7157B;fontColor=#E7157B;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="публикация в тему">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-feed-kinesis" edge="1" parent="1" source="tick-feed-task" target="kinesis-stream" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#8C4FFF;fontColor=#8C4FFF;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="PutRecord (symbol)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-kinesis-lambda" edge="1" parent="1" source="kinesis-stream" target="lambda-proc" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#ED7100;fontColor=#ED7100;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="пакет записей">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-lambda-ddb" edge="1" parent="1" source="lambda-proc" target="dynamodb-stats" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#3B48CC;fontColor=#3B48CC;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="условная запись">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-lambda-sns" edge="1" parent="1" source="lambda-proc" target="sns-topic" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;strokeColor=#E7157B;fontColor=#E7157B;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="аномалии">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="905" />
+              <mxPoint x="650" y="905" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e-sns-sqs1" edge="1" parent="1" source="sns-topic" target="sqs-alerts" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#E7157B;fontColor=#E7157B;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="фильтр">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-sns-sqs2" edge="1" parent="1" source="sns-topic" target="sqs-audit" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#E7157B;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-kinesis-firehose" edge="1" parent="1" source="kinesis-stream" target="lake-delivery" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;strokeColor=#00A4A6;fontColor=#007A7C;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="архив потока">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-firehose-raw" edge="1" parent="1" source="lake-delivery" target="s3-raw" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;strokeColor=#00A4A6;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-raw-glue" edge="1" parent="1" source="s3-raw" target="glue-etl" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;strokeColor=#00A4A6;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-glue-curated" edge="1" parent="1" source="glue-etl" target="s3-curated" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;strokeColor=#00A4A6;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-curated-athena" edge="1" parent="1" source="s3-curated" target="athena-query" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;strokeColor=#00A4A6;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Связи ЛР 11 -->
+        <mxCell id="e-curated-varmaster" edge="1" parent="1" source="s3-curated" target="var-master" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;dashed=1;strokeColor=#7AA116;fontColor=#248814;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="чтение параметров GOLF">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="722" y="1315" />
+              <mxPoint x="138" y="1315" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e-varmaster-w1" edge="1" parent="1" source="var-master" target="var-worker-1" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.8;strokeColor=#ED7100;fontColor=#D86613;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="часть 1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-varmaster-w2" edge="1" parent="1" source="var-master" target="var-worker-2" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.8;strokeColor=#ED7100;fontColor=#D86613;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="часть 2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-varmaster-w3" edge="1" parent="1" source="var-master" target="var-worker-3" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.8;strokeColor=#7AA116;fontColor=#248814;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="часть 3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-w1-ddb" edge="1" parent="1" source="var-worker-1" target="var-ddb-results" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;dashed=1;strokeColor=#3B48CC;fontColor=#3B48CC;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="частичные итоги + version">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="1411" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e-w2-ddb" edge="1" parent="1" source="var-worker-2" target="var-ddb-results" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;dashed=1;strokeColor=#3B48CC;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="1516" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e-w3-ddb" edge="1" parent="1" source="var-worker-3" target="var-ddb-results" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#3B48CC;fontColor=#3B48CC;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="условная запись">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-var-s3" edge="1" parent="1" source="var-master" target="res-s3" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;dashed=1;strokeColor=#7AA116;fontColor=#248814;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="отчёт VaR">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="48" y="1458" />
+              <mxPoint x="48" y="813" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e-var-cw" edge="1" parent="1" source="var-worker-3" target="res-cw" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.2;dashed=1;strokeColor=#E7157B;fontColor=#E7157B;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="метрики расчёта">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="526" y="1342" />
+              <mxPoint x="1082" y="1342" />
+              <mxPoint x="1082" y="862" />
+              <mxPoint x="795" y="862" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Связи ЛР 12 -->
+        <mxCell id="e-acm-alb" edge="1" parent="1" source="sec-acm" target="alb-gw" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.3;dashed=1;strokeColor=#DD344C;fontColor=#DD344C;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="сертификат P-384">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="32" y="1709" />
+              <mxPoint x="32" y="174" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e-kms-s3" edge="1" parent="1" source="sec-kms" target="res-s3" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;dashed=1;strokeColor=#DD344C;fontColor=#DD344C;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="ключ данных KMS">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="289" y="1608" />
+              <mxPoint x="54" y="1608" />
+              <mxPoint x="54" y="846" />
+              <mxPoint x="98" y="846" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e-secrets-ecs" edge="1" parent="1" source="sec-secrets" target="ecs-cluster-box" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.3;dashed=1;strokeColor=#DD344C;fontColor=#DD344C;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="JWT_SECRET (runtime)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="449" y="1600" />
+              <mxPoint x="1096" y="1600" />
+              <mxPoint x="1096" y="615" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e-iam-ddb" edge="1" parent="1" source="sec-iam" target="var-ddb-results" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;dashed=1;strokeColor=#DD344C;fontColor=#DD344C;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="права роли">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="604" y="1560" />
+              <mxPoint x="730" y="1560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e-audit-cw" edge="1" parent="1" source="sec-audit" target="res-cw" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.2;dashed=1;strokeColor=#E7157B;fontColor=#E7157B;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="события доступа">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="744" y="1610" />
+              <mxPoint x="1090" y="1610" />
+              <mxPoint x="1090" y="852" />
+              <mxPoint x="840" y="852" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Связи ЛР 13: Конвейер CI/CD -->
+        <mxCell id="e-ci-dev-build" edge="1" parent="1" source="ci-dev" target="ci-build-matrix" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.8;strokeColor=#232F3E;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-ci-build-model" edge="1" parent="1" source="ci-build-matrix" target="ci-model-gate" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.8;strokeColor=#147EBA;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-ci-model-smoke" edge="1" parent="1" source="ci-model-gate" target="ci-smoke-build" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.8;strokeColor=#8C4FFF;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-ci-smoke-pub" edge="1" parent="1" source="ci-smoke-build" target="ci-publish" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.8;strokeColor=#248814;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-ci-pub-ecr" edge="1" parent="1" source="ci-publish" target="res-ecr" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#248814;fontColor=#248814;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="push (тег sha)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1140" y="700" />
+              <mxPoint x="1140" y="868" />
+              <mxPoint x="547" y="868" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e-workstation-ci" edge="1" parent="1" source="res-workstation" target="ci-dev" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.3;dashed=1;strokeColor=#232F3E;fontColor=#232F3E;fontStyle=1;fontSize=9;labelBackgroundColor=#FFFFFF;" value="git push">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1142" y="814" />
+              <mxPoint x="1142" y="296" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
