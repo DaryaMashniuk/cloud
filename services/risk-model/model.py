@@ -7,7 +7,7 @@ import math
 
 MODEL_NAME = "ewma-riskmetrics"
 MODEL_VERSION = "1.0.0"
-LAMBDA = 0.94          # коэффициент затухания RiskMetrics для дневных данных
+LAMBDA = 0.5         # коэффициент затухания RiskMetrics для дневных данных
 WARMUP = 20            # число доходностей для начальной оценки дисперсии
 ANOMALY_THRESHOLD = 3.0
 
